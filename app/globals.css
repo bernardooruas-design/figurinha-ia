@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --copa-yellow: #ffd500;
+  --copa-blue: #213f99;
+  --copa-ink: #111111;
+  --copa-muted: #6b7280;
+}
+
+@layer base {
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-copa-yellow font-body text-copa-ink antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hide number-input spinners only where we render custom controls */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* Blocky, uppercase display heading used across the funnel */
+  .heading-display {
+    @apply font-display uppercase tracking-wide text-copa-blue;
+  }
+
+  /* The centered mobile-first column every screen lives inside */
+  .app-shell {
+    @apply mx-auto flex min-h-dvh w-full max-w-app flex-col px-4 pb-10;
+  }
+
+  .surface-card {
+    @apply rounded-card bg-copa-card p-6 shadow-card;
+  }
+}
+
+/* Diagonal repeating PREVIEW watermark for the on-screen card preview.
+   The server-rendered PNG carries its own baked-in watermark; this overlay
+   keeps the DOM preview protected too. */
+.preview-watermark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 58px,
+    rgba(255, 255, 255, 0.0) 58px
+  );
+}
